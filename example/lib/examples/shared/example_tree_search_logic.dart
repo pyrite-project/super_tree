@@ -3,9 +3,7 @@ import 'package:super_tree/super_tree.dart';
 
 /// Shared search lifecycle helper for example screens.
 class ExampleTreeSearchLogic<T> {
-  ExampleTreeSearchLogic({
-    required this.searchController,
-  });
+  ExampleTreeSearchLogic({required this.searchController});
 
   final TreeSearchController<T> searchController;
 

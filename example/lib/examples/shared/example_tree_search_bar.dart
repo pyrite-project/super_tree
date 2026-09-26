@@ -32,10 +32,7 @@ class ExampleTreeSearchBar extends StatelessWidget {
     final Color borderColor = isDark ? Colors.white12 : Colors.black12;
 
     final Widget trailing = hasQuery
-        ? TextButton(
-            onPressed: onClose,
-            child: Text(clearLabel),
-          )
+        ? TextButton(onPressed: onClose, child: Text(clearLabel))
         : IconButton(
             icon: const Icon(Icons.close),
             tooltip: closeTooltip,
@@ -45,12 +42,12 @@ class ExampleTreeSearchBar extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
       decoration: BoxDecoration(
-        color: isDark ? theme.colorScheme.surface.withAlpha(220) : theme.colorScheme.surface,
+        color: isDark
+            ? theme.colorScheme.surface.withAlpha(220)
+            : theme.colorScheme.surface,
         border: hideBorder
             ? null
-            : Border(
-                bottom: BorderSide(color: borderColor),
-              ),
+            : Border(bottom: BorderSide(color: borderColor)),
       ),
       child: Row(
         children: <Widget>[

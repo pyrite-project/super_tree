@@ -152,24 +152,35 @@ class _ComplexNodeExampleState extends State<ComplexNodeExample> {
           child: Container(
             constraints: const BoxConstraints(maxWidth: 800),
             decoration: BoxDecoration(
-              border: Border.all(color: scheme.outlineVariant.withValues(alpha: 0.55)),
+              border: Border.all(
+                color: scheme.outlineVariant.withValues(alpha: 0.55),
+              ),
               borderRadius: BorderRadius.circular(8),
             ),
             child: SuperTreeView<TaskItem>(
               controller: _controller,
               style: TreeViewStyle(
                 indentAmount: 32.0,
-                selectedColor: scheme.secondaryContainer.withValues(alpha: 0.35),
+                selectedColor: scheme.secondaryContainer.withValues(
+                  alpha: 0.35,
+                ),
                 hoverColor: scheme.surfaceContainerHigh.withValues(alpha: 0.8),
-                padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
+                padding: const EdgeInsets.symmetric(
+                  vertical: 8.0,
+                  horizontal: 16.0,
+                ),
               ),
-              logic: const TreeViewConfig(expansionTrigger: ExpansionTrigger.tap),
+              logic: const TreeViewConfig(
+                expansionTrigger: ExpansionTrigger.tap,
+              ),
               prefixBuilder: (context, node) {
                 if (node.children.isEmpty) return const SizedBox(width: 24);
                 return Padding(
                   padding: const EdgeInsets.only(right: 8.0),
                   child: Icon(
-                    node.isExpanded ? Icons.remove_circle_outline : Icons.add_circle_outline,
+                    node.isExpanded
+                        ? Icons.remove_circle_outline
+                        : Icons.add_circle_outline,
                     color: scheme.onSurfaceVariant,
                   ),
                 );
@@ -181,10 +192,15 @@ class _ComplexNodeExampleState extends State<ComplexNodeExample> {
                     : scheme.onSurface;
 
                 return Container(
-                  padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 8,
+                    horizontal: 12,
+                  ),
                   decoration: BoxDecoration(
                     color: scheme.surfaceContainerHigh,
-                    border: Border.all(color: scheme.outlineVariant.withValues(alpha: 0.5)),
+                    border: Border.all(
+                      color: scheme.outlineVariant.withValues(alpha: 0.5),
+                    ),
                     borderRadius: BorderRadius.circular(8),
                     boxShadow: [
                       BoxShadow(
@@ -240,9 +256,14 @@ class _ComplexNodeExampleState extends State<ComplexNodeExample> {
 
                       // Priority Chip
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
-                          color: _getPriorityColor(data.priority).withValues(alpha: 0.1),
+                          color: _getPriorityColor(
+                            data.priority,
+                          ).withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
@@ -262,13 +283,20 @@ class _ComplexNodeExampleState extends State<ComplexNodeExample> {
                         backgroundColor: scheme.secondaryContainer,
                         child: Text(
                           data.assignee[0],
-                          style: TextStyle(fontSize: 12, color: scheme.onSecondaryContainer),
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: scheme.onSecondaryContainer,
+                          ),
                         ),
                       ),
 
                       const SizedBox(width: 8),
                       // More actions menu
-                      Icon(Icons.more_vert, size: 20, color: scheme.onSurfaceVariant),
+                      Icon(
+                        Icons.more_vert,
+                        size: 20,
+                        color: scheme.onSurfaceVariant,
+                      ),
                     ],
                   ),
                 );

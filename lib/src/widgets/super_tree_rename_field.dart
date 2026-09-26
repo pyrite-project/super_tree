@@ -33,11 +33,15 @@ class SuperTreeRenameField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextSelectionTheme(
-      data: TextSelectionThemeData(selectionColor: selectionColor, cursorColor: cursorColor),
+      data: TextSelectionThemeData(
+        selectionColor: selectionColor,
+        cursorColor: cursorColor,
+      ),
       child: KeyboardListener(
         focusNode: keyboardFocusNode,
         onKeyEvent: (KeyEvent event) {
-          if (event is KeyDownEvent && event.logicalKey == LogicalKeyboardKey.escape) {
+          if (event is KeyDownEvent &&
+              event.logicalKey == LogicalKeyboardKey.escape) {
             onEscape();
           }
         },

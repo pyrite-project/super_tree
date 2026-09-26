@@ -2,10 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:super_tree/src/models/tree_node.dart';
 
 /// Resolves the initial rename selection for a node label.
-typedef TreeRenameSelectionResolver<T> = TextSelection Function(
-  TreeNode<T> node,
-  String currentText,
-);
+typedef TreeRenameSelectionResolver<T> =
+    TextSelection Function(TreeNode<T> node, String currentText);
 
 /// Strategy base class for initial rename text selection behavior.
 abstract class TreeRenameSelectionStrategy<T> {

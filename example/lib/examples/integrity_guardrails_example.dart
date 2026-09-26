@@ -9,7 +9,8 @@ class IntegrityGuardrailsExample extends StatefulWidget {
       _IntegrityGuardrailsExampleState();
 }
 
-class _IntegrityGuardrailsExampleState extends State<IntegrityGuardrailsExample> {
+class _IntegrityGuardrailsExampleState
+    extends State<IntegrityGuardrailsExample> {
   late final TreeController<FileSystemItem> _controller;
 
   @override
@@ -42,17 +43,16 @@ class _IntegrityGuardrailsExampleState extends State<IntegrityGuardrailsExample>
               ),
             ],
           ),
-          TreeNode<FileSystemItem>(
-            id: 'test',
-            data: FolderItem('test'),
-          ),
+          TreeNode<FileSystemItem>(id: 'test', data: FolderItem('test')),
         ],
       ),
     ];
   }
 
   void _triggerDuplicateIdIssue() {
-    final TreeNode<FileSystemItem>? parent = _controller.findNodeById('workspace');
+    final TreeNode<FileSystemItem>? parent = _controller.findNodeById(
+      'workspace',
+    );
     if (parent == null) {
       return;
     }
@@ -67,7 +67,9 @@ class _IntegrityGuardrailsExampleState extends State<IntegrityGuardrailsExample>
   }
 
   void _triggerCircularReferenceIssue() {
-    final TreeNode<FileSystemItem>? workspace = _controller.findNodeById('workspace');
+    final TreeNode<FileSystemItem>? workspace = _controller.findNodeById(
+      'workspace',
+    );
     final TreeNode<FileSystemItem>? lib = _controller.findNodeById('lib');
     if (workspace == null || lib == null) {
       return;

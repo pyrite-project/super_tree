@@ -19,7 +19,9 @@ void main() {
     await loadAppFonts();
   });
 
-  testWidgets('generates file explorer preview with search', (WidgetTester tester) async {
+  testWidgets('generates file explorer preview with search', (
+    WidgetTester tester,
+  ) async {
     await tester.binding.setSurfaceSize(const Size(1440, 900));
     addTearDown(() async {
       await tester.binding.setSurfaceSize(null);
@@ -33,7 +35,9 @@ void main() {
 
     await expectLater(
       find.byType(Scaffold).first,
-      matchesGoldenFile('../../assets/screenshots/file-system-search-macos.png'),
+      matchesGoldenFile(
+        '../../assets/screenshots/file-system-search-macos.png',
+      ),
     );
   });
 
@@ -45,12 +49,15 @@ void main() {
       await tester.binding.setSurfaceSize(null);
     });
 
-    final TreeController<FileSystemItem> controller = _buildFileSystemPreviewController();
+    final TreeController<FileSystemItem> controller =
+        _buildFileSystemPreviewController();
     addTearDown(controller.dispose);
 
     controller.expandAll();
 
-    await tester.pumpWidget(_buildPreviewShell(_buildTreeOnlyPreview(controller)));
+    await tester.pumpWidget(
+      _buildPreviewShell(_buildTreeOnlyPreview(controller)),
+    );
     await tester.pumpAndSettle();
 
     await expectLater(
@@ -104,48 +111,66 @@ void main() {
     );
   });
 
-  testWidgets('generates minimal file system preview', (WidgetTester tester) async {
+  testWidgets('generates minimal file system preview', (
+    WidgetTester tester,
+  ) async {
     await tester.binding.setSurfaceSize(const Size(1440, 900));
     addTearDown(() async {
       await tester.binding.setSurfaceSize(null);
     });
 
-    await tester.pumpWidget(_buildPreviewShell(const SimpleFileSystemExample()));
+    await tester.pumpWidget(
+      _buildPreviewShell(const SimpleFileSystemExample()),
+    );
     await tester.pumpAndSettle();
 
     await expectLater(
       find.byType(Scaffold).first,
-      matchesGoldenFile('../../assets/screenshots/minimal-file-system-macos.png'),
+      matchesGoldenFile(
+        '../../assets/screenshots/minimal-file-system-macos.png',
+      ),
     );
   });
 
-  testWidgets('generates async lazy loading preview', (WidgetTester tester) async {
+  testWidgets('generates async lazy loading preview', (
+    WidgetTester tester,
+  ) async {
     await tester.binding.setSurfaceSize(const Size(1440, 900));
     addTearDown(() async {
       await tester.binding.setSurfaceSize(null);
     });
 
-    await tester.pumpWidget(_buildPreviewShell(const AsyncLazyLoadingExample()));
+    await tester.pumpWidget(
+      _buildPreviewShell(const AsyncLazyLoadingExample()),
+    );
     await tester.pumpAndSettle();
 
     await expectLater(
       find.byType(Scaffold).first,
-      matchesGoldenFile('../../assets/screenshots/async-lazy-loading-macos.png'),
+      matchesGoldenFile(
+        '../../assets/screenshots/async-lazy-loading-macos.png',
+      ),
     );
   });
 
-  testWidgets('generates integrity guardrails preview', (WidgetTester tester) async {
+  testWidgets('generates integrity guardrails preview', (
+    WidgetTester tester,
+  ) async {
     await tester.binding.setSurfaceSize(const Size(1440, 900));
     addTearDown(() async {
       await tester.binding.setSurfaceSize(null);
     });
 
-    await tester.pumpWidget(_buildPreviewShell(const IntegrityGuardrailsExample()));
+    await tester.pumpWidget(
+      _buildPreviewShell(const IntegrityGuardrailsExample()),
+    );
     await tester.pumpAndSettle();
 
     await expectLater(
       find.byType(Scaffold).first,
-      matchesGoldenFile('../../assets/screenshots/integrity-guardrails-macos.png'),
+      matchesGoldenFile(
+        '../../assets/screenshots/integrity-guardrails-macos.png',
+      ),
     );
   });
 }
@@ -165,7 +190,10 @@ Widget _buildPreviewShell(Widget child) {
       useMaterial3: true,
     ),
     darkTheme: ThemeData(
-      colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue, brightness: Brightness.dark),
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: Colors.blue,
+        brightness: Brightness.dark,
+      ),
       useMaterial3: true,
     ),
     themeMode: ThemeMode.dark,
@@ -280,13 +308,17 @@ TreeController<FileSystemItem> _buildFileSystemPreviewController() {
                   TreeNode<FileSystemItem>(
                     data: FolderItem('models'),
                     children: <TreeNode<FileSystemItem>>[
-                      TreeNode<FileSystemItem>(data: FileItem('tree_node.dart')),
+                      TreeNode<FileSystemItem>(
+                        data: FileItem('tree_node.dart'),
+                      ),
                     ],
                   ),
                   TreeNode<FileSystemItem>(
                     data: FolderItem('configs'),
                     children: <TreeNode<FileSystemItem>>[
-                      TreeNode<FileSystemItem>(data: FileItem('tree_view_style.dart')),
+                      TreeNode<FileSystemItem>(
+                        data: FileItem('tree_view_style.dart'),
+                      ),
                     ],
                   ),
                 ],

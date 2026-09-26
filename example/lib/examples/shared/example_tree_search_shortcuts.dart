@@ -24,11 +24,15 @@ class ExampleTreeSearchShortcuts extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Map<ShortcutActivator, Intent> shortcuts = <ShortcutActivator, Intent>{
-      const SingleActivator(LogicalKeyboardKey.keyF, control: true): const _OpenSearchIntent(),
-      const SingleActivator(LogicalKeyboardKey.keyF, meta: true): const _OpenSearchIntent(),
-      const SingleActivator(LogicalKeyboardKey.escape): const _CloseSearchIntent(),
-    };
+    final Map<ShortcutActivator, Intent> shortcuts =
+        <ShortcutActivator, Intent>{
+          const SingleActivator(LogicalKeyboardKey.keyF, control: true):
+              const _OpenSearchIntent(),
+          const SingleActivator(LogicalKeyboardKey.keyF, meta: true):
+              const _OpenSearchIntent(),
+          const SingleActivator(LogicalKeyboardKey.escape):
+              const _CloseSearchIntent(),
+        };
 
     final Map<Type, Action<Intent>> actions = <Type, Action<Intent>>{
       _OpenSearchIntent: CallbackAction<_OpenSearchIntent>(
@@ -47,10 +51,7 @@ class ExampleTreeSearchShortcuts extends StatelessWidget {
 
     return Shortcuts(
       shortcuts: shortcuts,
-      child: Actions(
-        actions: actions,
-        child: child,
-      ),
+      child: Actions(actions: actions, child: child),
     );
   }
 }

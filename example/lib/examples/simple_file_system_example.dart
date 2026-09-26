@@ -27,9 +27,7 @@ class SimpleFileSystemExample extends StatelessWidget {
           ),
           TreeNode(
             data: FolderItem('FlutterApp'),
-            children: [
-              TreeNode(data: FileItem('main.dart')),
-            ],
+            children: [TreeNode(data: FileItem('main.dart'))],
           ),
         ],
       ),
@@ -44,9 +42,7 @@ class SimpleFileSystemExample extends StatelessWidget {
     ];
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Simple File System'),
-      ),
+      appBar: AppBar(title: const Text('Simple File System')),
       body: FileSystemSuperTree(
         roots: folderRoots,
         style: preset.treeStyle,

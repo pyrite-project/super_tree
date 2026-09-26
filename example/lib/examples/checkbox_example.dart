@@ -34,16 +34,28 @@ class _CheckboxExampleState extends State<CheckboxExample> {
               isExpanded: true,
               children: [
                 TreeNode(id: 'users_read', data: PermissionItem('Read Users')),
-                TreeNode(id: 'users_write', data: PermissionItem('Create/Edit Users')),
-                TreeNode(id: 'users_delete', data: PermissionItem('Delete Users')),
+                TreeNode(
+                  id: 'users_write',
+                  data: PermissionItem('Create/Edit Users'),
+                ),
+                TreeNode(
+                  id: 'users_delete',
+                  data: PermissionItem('Delete Users'),
+                ),
               ],
             ),
             TreeNode(
               id: 'settings',
               data: PermissionItem('System Settings'),
               children: [
-                TreeNode(id: 'settings_view', data: PermissionItem('View Settings')),
-                TreeNode(id: 'settings_edit', data: PermissionItem('Edit Settings')),
+                TreeNode(
+                  id: 'settings_view',
+                  data: PermissionItem('View Settings'),
+                ),
+                TreeNode(
+                  id: 'settings_edit',
+                  data: PermissionItem('Edit Settings'),
+                ),
               ],
             ),
           ],
@@ -62,7 +74,7 @@ class _CheckboxExampleState extends State<CheckboxExample> {
 
   void _toggleNodeSelection(TreeNode<PermissionItem> node, bool? value) {
     if (value == null) return;
-    
+
     setState(() {
       _setSelectionRecursive(node, value);
       _updateParentSelectionState(node);
@@ -80,17 +92,17 @@ class _CheckboxExampleState extends State<CheckboxExample> {
     var parent = node.parent;
     while (parent != null) {
       bool allSelected = true;
-      
+
       for (var child in parent.children) {
         if (!child.data.isSelected) {
           allSelected = false;
         }
       }
-      
+
       parent.data.isSelected = allSelected;
       // In a real tristate implementation, we'd handle 'anySelected' differently.
       // For simplicity here, parent is selected only if ALL children are selected.
-      
+
       parent = parent.parent;
     }
   }
@@ -99,12 +111,12 @@ class _CheckboxExampleState extends State<CheckboxExample> {
     if (node.children.isEmpty) {
       return node.data.isSelected;
     }
-    
+
     int selectedCount = 0;
     for (var child in node.children) {
       if (child.data.isSelected) selectedCount++;
     }
-    
+
     if (selectedCount == 0) return false;
     if (selectedCount == node.children.length) return true;
     return null; // Tristate
@@ -149,8 +161,12 @@ class _CheckboxExampleState extends State<CheckboxExample> {
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(11)),
-                  border: Border(bottom: BorderSide(color: Theme.of(context).dividerColor)),
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(11),
+                  ),
+                  border: Border(
+                    bottom: BorderSide(color: Theme.of(context).dividerColor),
+                  ),
                 ),
                 child: const Text(
                   'Role Permissions',
@@ -184,19 +200,26 @@ class _CheckboxExampleState extends State<CheckboxExample> {
                         Checkbox(
                           value: _getCheckboxState(node),
                           tristate: node.children.isNotEmpty,
-                          onChanged: (val) => _toggleNodeSelection(node, val ?? false),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+                          onChanged: (val) =>
+                              _toggleNodeSelection(node, val ?? false),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(4),
+                          ),
                         ),
                         const SizedBox(width: 8),
                         Expanded(
-                          child: renameField ?? Text(
-                            node.data.title,
-                            maxLines: 1,
-                            overflow: TextOverflow.clip,
-                            style: TextStyle(
-                              fontWeight: node.children.isNotEmpty ? FontWeight.w600 : FontWeight.normal,
-                            ),
-                          ),
+                          child:
+                              renameField ??
+                              Text(
+                                node.data.title,
+                                maxLines: 1,
+                                overflow: TextOverflow.clip,
+                                style: TextStyle(
+                                  fontWeight: node.children.isNotEmpty
+                                      ? FontWeight.w600
+                                      : FontWeight.normal,
+                                ),
+                              ),
                         ),
                       ],
                     );

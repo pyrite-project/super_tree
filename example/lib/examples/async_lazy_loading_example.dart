@@ -5,12 +5,14 @@ class AsyncLazyLoadingExample extends StatefulWidget {
   const AsyncLazyLoadingExample({super.key});
 
   @override
-  State<AsyncLazyLoadingExample> createState() => _AsyncLazyLoadingExampleState();
+  State<AsyncLazyLoadingExample> createState() =>
+      _AsyncLazyLoadingExampleState();
 }
 
 class _AsyncLazyLoadingExampleState extends State<AsyncLazyLoadingExample> {
   late final TreeController<FileSystemItem> _controller;
-  late final Widget Function(BuildContext, TreeNode<FileSystemItem>) _iconPrefixBuilder;
+  late final Widget Function(BuildContext, TreeNode<FileSystemItem>)
+  _iconPrefixBuilder;
   final Set<String> _failedOnceNodeIds = <String>{};
   bool _useCustomLoadingIndicator = false;
 
@@ -64,10 +66,7 @@ class _AsyncLazyLoadingExampleState extends State<AsyncLazyLoadingExample> {
             data: FolderItem('packages'),
             canLoadChildren: true,
           ),
-          TreeNode<FileSystemItem>(
-            id: 'readme',
-            data: FileItem('README.md'),
-          ),
+          TreeNode<FileSystemItem>(id: 'readme', data: FileItem('README.md')),
         ];
       case 'lib':
         return <TreeNode<FileSystemItem>>[
@@ -76,10 +75,7 @@ class _AsyncLazyLoadingExampleState extends State<AsyncLazyLoadingExample> {
             data: FolderItem('src'),
             canLoadChildren: true,
           ),
-          TreeNode<FileSystemItem>(
-            id: 'main',
-            data: FileItem('main.dart'),
-          ),
+          TreeNode<FileSystemItem>(id: 'main', data: FileItem('main.dart')),
         ];
       case 'src':
         return <TreeNode<FileSystemItem>>[
@@ -184,7 +180,9 @@ class _AsyncLazyLoadingExampleState extends State<AsyncLazyLoadingExample> {
   }
 
   Widget _buildTrailing(BuildContext context, TreeNode<FileSystemItem> node) {
-    final TreeNodeAsyncState asyncState = _controller.getNodeAsyncState(node.id);
+    final TreeNodeAsyncState asyncState = _controller.getNodeAsyncState(
+      node.id,
+    );
     if (!asyncState.hasError) {
       return const SizedBox.shrink();
     }
@@ -200,8 +198,8 @@ class _AsyncLazyLoadingExampleState extends State<AsyncLazyLoadingExample> {
 
   @override
   Widget build(BuildContext context) {
-    final Widget Function(BuildContext, TreeNode<FileSystemItem>)? loadingBuilder =
-        _useCustomLoadingIndicator ? _buildLoadingExpansion : null;
+    final Widget Function(BuildContext, TreeNode<FileSystemItem>)?
+    loadingBuilder = _useCustomLoadingIndicator ? _buildLoadingExpansion : null;
 
     final String loadingModeLabel = _useCustomLoadingIndicator
         ? 'Custom loading indicator enabled'
