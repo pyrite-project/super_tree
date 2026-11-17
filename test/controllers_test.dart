@@ -99,6 +99,79 @@ void main() {
     });
   });
 
+  group('TreeController Select All Tests', () {
+    TreeController<String> buildController() {
+      return TreeController<String>(
+        roots: <TreeNode<String>>[
+          TreeNode<String>(
+            id: 'root_1',
+            data: 'Root 1',
+            children: <TreeNode<String>>[
+              TreeNode<String>(id: 'child_1_1', data: 'Child 1.1'),
+              TreeNode<String>(
+                id: 'child_1_2',
+                data: 'Child 1.2',
+                children: <TreeNode<String>>[
+                  TreeNode<String>(id: 'child_1_2_1', data: 'Child 1.2.1'),
+                ],
+              ),
+            ],
+          ),
+          TreeNode<String>(id: 'root_2', data: 'Root 2'),
+        ],
+      );
+    }
+
+    test('selectAll selects every collapsed root', () {
+      final TreeController<String> controller = buildController();
+      controller.selectAll();
+
+      expect(controller.selectedNodeIds, <String>{'root_1', 'root_2'});
+      expect(controller.selectedNodeId, 'root_1');
+    });
+
+    test('selectAll keeps a single entry per visible branch', () {
+      final TreeController<String> controller = buildController();
+      controller.expandAll();
+      controller.selectAll();
+
+      // root_1 expands to its children, so those children collapse into
+      // root_1; root_2 has no children and stays selectable on its own.
+      expect(controller.selectedNodeIds, <String>{'root_1', 'root_2'});
+      expect(controller.hasUnselectedVisibleNodes, isFalse);
+    });
+
+    test('selectAll is idempotent', () {
+      final TreeController<String> controller = buildController();
+      controller.expandAll();
+      controller.selectAll();
+      controller.selectAll();
+
+      expect(controller.selectedNodeIds, <String>{'root_1', 'root_2'});
+    });
+
+    test('selectAll on an empty tree keeps the selection empty', () {
+      final TreeController<String> controller = TreeController<String>();
+      controller.selectAll();
+
+      expect(controller.selectedNodeIds, isEmpty);
+    });
+
+    test('hasUnselectedVisibleNodes tracks partial selections', () {
+      final TreeController<String> controller = buildController();
+      expect(controller.hasUnselectedVisibleNodes, isTrue);
+
+      controller.toggleSelection('root_2');
+      expect(controller.hasUnselectedVisibleNodes, isTrue);
+
+      controller.toggleSelection('root_1');
+      expect(controller.hasUnselectedVisibleNodes, isFalse);
+
+      controller.deselectAll();
+      expect(controller.hasUnselectedVisibleNodes, isTrue);
+    });
+  });
+
   group('TreeController Sorting Tests', () {
     test('Setting sortComparator sorts existing roots and children', () {
       final controller = TreeController<String>(

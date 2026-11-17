@@ -883,6 +883,41 @@ class TreeController<T> extends ChangeNotifier {
     }
   }
 
+  /// Selects every node that is currently visible in the tree.
+  ///
+  /// Collapsed branches are left collapsed: a selected folder already stands
+  /// for its whole subtree, so descendants of a selected node are dropped and
+  /// the selection ends up as one entry per top-most visible node. That keeps
+  /// the shape identical to what click and range selection produce, which is
+  /// what batch operations expect.
+  void selectAll() {
+    if (_flatVisibleNodes.isEmpty) return;
+
+    final Set<String> nextSelection = <String>{};
+    for (final TreeNode<T> node in _flatVisibleNodes) {
+      if (_hasSelectedAncestor(node, nextSelection)) continue;
+      nextSelection.add(node.id);
+    }
+
+    _selectedNodeIds
+      ..clear()
+      ..addAll(nextSelection);
+    _anchorNodeId = _flatVisibleNodes.first.id;
+    notifyListeners();
+  }
+
+  /// Whether every visible node is covered by the current selection.
+  ///
+  /// Used by select-all affordances, which stay enabled while something is
+  /// still unselected.
+  bool get hasUnselectedVisibleNodes {
+    for (final TreeNode<T> node in _flatVisibleNodes) {
+      if (_selectedNodeIds.contains(node.id)) continue;
+      if (!_hasSelectedAncestor(node, _selectedNodeIds)) return true;
+    }
+    return false;
+  }
+
   /// Update the current selected node ID (single selection).
   void setSelectedNodeId(String? id) {
     _selectedNodeIds.clear();

@@ -1,5 +1,6 @@
 ## Unreleased
 
+- Added `TreeController.selectAll()`, which selects every visible node as one entry per top-most branch, plus `hasUnselectedVisibleNodes` for select-all affordances that need to disable themselves once the whole tree is covered.
 - Added customizable node cursor support through `TreeViewConfig.nodeCursorResolver`, including default per-state cursors for row, expansion toggle, rename mode, and non-interactive rows.
 - Updated `FileSystemSuperTree` to default rename selection to file-name stem (excluding extension) unless a custom rename selection strategy is explicitly provided.
 - Added widget-based context menu APIs: `contextMenuWidgetBuilder` and `rootContextMenuWidgetBuilder`.
